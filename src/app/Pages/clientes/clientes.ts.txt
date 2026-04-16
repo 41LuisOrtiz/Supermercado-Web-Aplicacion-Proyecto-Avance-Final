@@ -1,0 +1,94 @@
+import { Component, OnInit, AfterViewInit, ChangeDetectorRef } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Cliente } from '../../Models/cliente';
+import { ApiSupermercado } from '../../Services/api-supermercado';
+import Swal from 'sweetalert2';
+
+declare var bootstrap: any;
+
+@Component({
+  selector: 'app-clientes',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './clientes.html', 
+  styleUrl: './clientes.css', 
+})
+export class Clientes implements OnInit, AfterViewInit {
+  public clientes: Cliente[] = [];
+  public modal: any;
+
+  // Propiedades vinculadas al formulario 
+  public id: number = 0;
+  public nombre: string = "";
+  public apellido: string = "";
+  public correo: string = "";
+  public telefono: string = "";
+  public direccion: string = "";
+  public activo: boolean = true;
+
+  public accionModal: string = "Guardar";
+
+  constructor(private api: ApiSupermercado, private cdr: ChangeDetectorRef) {}
+
+  ngOnInit(): void {
+    this.obtenerClientes();
+  }
+
+  ngAfterViewInit(): void {
+    const el = document.getElementById('modalClientes');
+    if (el) this.modal = new bootstrap.Modal(el);
+  }
+
+  obtenerClientes() {
+    this.api.getCliente().subscribe({
+      next: (data) => {
+        this.clientes = data;
+        this.cdr.detectChanges();
+      },
+      error: (e) => console.error(e)
+    });
+  }
+
+  guardar() {
+    const obj = new Cliente(
+      this.id, 
+      this.nombre, 
+      this.apellido, 
+      this.correo, 
+      this.telefono, 
+      this.direccion, 
+      this.activo
+    );
+
+    if (this.accionModal === "Guardar") {
+      this.api.addCliente(obj).subscribe({
+        next: () => this.finalizar("Cliente guardado"),
+        error: (e) => console.error(e)
+      });
+    } else {
+      this.api.updateCliente(obj).subscribe({
+        next: () => this.finalizar("Cliente actualizado"),
+        error: (e) => console.error(e)
+      });
+    }
+  }
+
+  prepararEdicion(c: Cliente) {
+    this.accionModal = "Actualizar";
+    this.id = c.id;
+    this.nombre = c.nombre;
+    this.apellido = c.apellido;
+    this.correo = c.correo;
+    this.telefono = c.telefono;
+    this.direccion = c.direccion;
+    this.activo = c.activo;
+    this.modal.show();
+  }
+
+  private finalizar(msj: string) {
+    this.obtenerClientes();
+    this.modal.hide();
+    Swal.fire('Éxito', msj, 'success');
+  }
+}

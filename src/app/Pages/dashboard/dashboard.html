@@ -1,0 +1,114 @@
+<div class="row container-fluid min-vh-100">
+    <div class="col-3 bg-success p-2">
+
+        <ul class="nav nav-pills flex-column mb-auto">
+            <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+                <svg class="bi me-2" width="40" height="32">
+                    <use xlink:href="#bootstrap"></use>
+                </svg>
+                <span class="fs-4">Mercadito la Bendición</span>
+            </a>
+            <hr>
+            <li>
+                <a class="nav-link text-white activo">
+                    <svg class="bi me-2" width="16" height="16">
+                        <use xlink:href="#grid"></use>
+                    </svg>
+                    Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/productos" class="nav-link text-white" aria-current="page">
+                    <svg class="bi me-2" width="16" height="16">
+                        <use xlink:href="#home"></use>
+                    </svg>
+                    Productos
+                </a>
+            </li>
+            <li>
+                <a href="/categorias" class="nav-link text-white">
+                    <svg class="bi me-2" width="16" height="16">
+                        <use xlink:href="#speedometer2"></use>
+                    </svg>
+                    Categoria
+                </a>
+            </li>
+            <li>
+                <a href="/clientes" class="nav-link text-white">
+                    <svg class="bi me-2" width="16" height="16">
+                        <use xlink:href="#table"></use>
+                    </svg>
+                    Clientes
+                </a>
+            </li>
+            <li>
+                <a href="/empleados" class="nav-link text-white">
+                    <svg class="bi me-2" width="16" height="16">
+                        <use xlink:href="#grid"></use>
+                    </svg>
+                    Empleados
+                </a>
+            </li>
+
+
+        </ul>
+    </div>
+
+    <div class="col-9 p-0">
+        <div class="container p-2">
+            <span class="text-success p-2 fs-4">Dashboard</span>
+        </div>
+        <div class="container mt-4 p-4">
+            <div class="container p-4 bg-success rounded">
+                <div class="text-white">
+                    <h2>Bienvenido al Sistema 👋</h2>
+                    <p>Gestion categorías, productos, clientes y empleados desde un solo lugar.</p>
+                </div>
+            </div>
+        </div>
+        <div class="container mt-4 p-4">
+            <div class="row">
+                <div class="col-3">
+                    <div class="card">
+                        <h5 class="card-header">Productos</h5>
+                        <div class="card-body">
+                            <h5 class="card-title">Total de productos</h5>
+                            <p class="card-text" style="font-size: 24px;">{{totalProductos}}</p>
+                            <a href="/productos" class="btn btn-success">Ver productos</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="card">
+                        <h5 class="card-header">Categorias</h5>
+                        <div class="card-body">
+                            <h5 class="card-title">Total de categorias</h5>
+                            <p class="card-text" style="font-size: 24px;">{{totalCategorias}}</p>
+                            <a href="/categorias" class="btn btn-success">Ver categorias</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="card">
+                        <h5 class="card-header">Clientes</h5>
+                        <div class="card-body">
+                            <h5 class="card-title">Total de clientes</h5>
+                            <p class="card-text" style="font-size: 24px;">{{totalClientes}}</p>
+                            <a href="/clientes" class="btn btn-success">Ver clientes</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="card">
+                        <h5 class="card-header">Empleados</h5>
+                        <div class="card-body">
+                            <h5 class="card-title">Total de empleados</h5>
+                            <p class="card-text" style="font-size: 24px;">{{totalEmpleados}}</p>
+                            <a href="/empleados" class="btn btn-success">Ver empleados</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

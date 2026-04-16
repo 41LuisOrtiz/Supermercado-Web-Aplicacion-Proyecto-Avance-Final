@@ -1,0 +1,169 @@
+<div class="row container-fluid min-vh-100">
+    <div class="col-3 bg-success p-2">
+
+        <ul class="nav nav-pills flex-column mb-auto">
+            <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+                <svg class="bi me-2" width="40" height="32">
+                    <use xlink:href="#bootstrap"></use>
+                </svg>
+                <span class="fs-4">Mercadito la Bendición</span>
+            </a>
+            <hr>
+            <li>
+                <a href="/dashboard" class="nav-link text-white">
+                    <svg class="bi me-2" width="16" height="16">
+                        <use xlink:href="#grid"></use>
+                    </svg>
+                    Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/productos" class="nav-link text-white">
+                    <svg class="bi me-2" width="16" height="16">
+                        <use xlink:href="#home"></use>
+                    </svg>
+                    Productos
+                </a>
+            </li>
+            <li>
+                <a href="/categorias" class="nav-link text-white">
+                    <svg class="bi me-2" width="16" height="16">
+                        <use xlink:href="#speedometer2"></use>
+                    </svg>
+                    Categoria
+                </a>
+            </li>
+            <li>
+                <a class="nav-link text-white activo">
+                    <svg class="bi me-2" width="16" height="16">
+                        <use xlink:href="#table"></use>
+                    </svg>
+                    Clientes
+                </a>
+            </li>
+            <li>
+                <a href="/empleados" class="nav-link text-white">
+                    <svg class="bi me-2" width="16" height="16">
+                        <use xlink:href="#grid"></use>
+                    </svg>
+                    Empleados
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="col-9 p-0">
+        <div class="container p-2">
+            <span class="text-success p-2 fs-4">Clientes</span>
+            <!--botones superiores alineados a la derecha-->
+            <div class="container p-2 d-flex justify-content-end mb-5">
+                <form class="d-flex me-2" role="search">
+                    <input class="form-control me-2" type="search" id="buscarCliente" name="buscarCliente"
+                        placeholder="Buscar" aria-label="Search" [(ngModel)]="nombreBuscar">
+                    <button class="btn btn-outline-success" type="submit" (click)="buscarCliente()">Buscar</button>
+                </form>
+                <button class="btn btn-outline-success me-2" type="submit" (click)="obtenerClientes()">Ver
+                    Todos</button>
+                <button class="btn btn-primary" (click)="abrirModalGuardarCliente()">+ Nuevo Cliente</button>
+            </div>
+
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th scope="col">Id</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Apellido</th>
+                        <th scope="col">Correo</th>
+                        <th scope="col">Telefono</th>
+                        <th scope="col">RTN</th>
+                        <th scope="col">Activo</th>
+                        <th scope="col">Accion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let cliente of clientes">
+                        <td>{{cliente.clienteId}}</td>
+                        <td>{{cliente.nombreCliente}}</td>
+                        <td>{{cliente.apellidoCliente}}</td>
+                        <td>{{cliente.correoElectronico}}</td>
+                        <td>{{cliente.telefono}}</td>
+                        <td>{{cliente.rtn}}</td>
+                        <td><span class="badge" [ngClass]="cliente.activo ? 'bg-success' : 'bg-danger'">{{
+                                cliente.activo ? 'Activo' : 'Inactivo' }}</span></td>
+                        <td><button type="button" class="btn btn-sm btn-success me-2"
+                                (click)="prepararEdicion(cliente)">Actualizar</button>
+                            <button type="button" class="btn btn-sm btn-danger"
+                                (click)="eliminarCliente(cliente.clienteId)">Inactivar</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- MODAL CLIENTES -->
+            <div class="modal fade" id="modalClientes" tabindex="-1" aria-labelledby="modalClientesLabel"
+                aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="modalClientesLabel">{{accionModal}} Cliente</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="nombreCliente" class="form-label">Nombre:</label>
+                                        <input type="text" class="form-control" id="nombreCliente"
+                                            [(ngModel)]="nombreCliente">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="apellidoCliente" class="form-label">Apellido:</label>
+                                        <input type="text" class="form-control" id="apellidoCliente"
+                                            [(ngModel)]="apellidoCliente">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="correoElectronico" class="form-label">Correo:</label>
+                                        <input type="email" class="form-control" id="correoElectronico"
+                                            [(ngModel)]="correoElectronico">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="telefono" class="form-label">Telefono:</label>
+                                        <input type="text" class="form-control" id="telefono" [(ngModel)]="telefono">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="rtn" class="form-label">RTN:</label>
+                                        <input type="text" class="form-control" id="rtn" [(ngModel)]="rtn">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3 mt-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" [(ngModel)]="activo"
+                                                id="activoCliente">
+                                            <label class="form-check-label" for="activoCliente">Activo</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                            <button type="button" class="btn btn-primary"
+                                (click)="guardarCliente()">{{accionModal}}</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- FIN MODAL -->
+
+        </div>
+    </div>
+</div>

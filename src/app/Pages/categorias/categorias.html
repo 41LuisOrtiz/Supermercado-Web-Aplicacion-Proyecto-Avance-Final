@@ -1,0 +1,142 @@
+<!-- MODAL CATEGORIAS -->
+<div class="modal fade" id="modalCategorias" tabindex="-1" aria-labelledby="modalCategoriasLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="modalCategoriasLabel">{{accionModal}} Categoría</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="nombreCategoria_1" class="form-label">Nombre:</label>
+                            <input type="text" class="form-control" id="nombreCategoria_1"
+                                [(ngModel)]="nombreCategoriaVar">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="descripcionCategoria" class="form-label">Descripción:</label>
+                            <input type="text" class="form-control" id="descripcionCategoria"
+                                [(ngModel)]="descripcionVar">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3 mt-2">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" [(ngModel)]="activoVar"
+                                    id="activoCategoria">
+                                <label class="form-check-label" for="activoCategoria">Activo</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-primary" (click)="guardarCategoria()">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="row container-fluid min-vh-100">
+    <div class="col-3 bg-success p-2">
+
+        <ul class="nav nav-pills flex-column mb-auto">
+            <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+                <svg class="bi me-2" width="40" height="32">
+                    <use xlink:href="#bootstrap"></use>
+                </svg>
+                <span class="fs-4">Mercadito la Bendición</span>
+            </a>
+            <hr>
+            <li>
+                <a href="/dashboard" class="nav-link text-white">
+                    <svg class="bi me-2" width="16" height="16">
+                        <use xlink:href="#grid"></use>
+                    </svg>
+                    Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/productos" class="nav-link text-white">
+                    <svg class="bi me-2" width="16" height="16">
+                        <use xlink:href="#home"></use>
+                    </svg>
+                    Productos
+                </a>
+            </li>
+            <li>
+                <a class="nav-link text-white activo">
+                    <svg class="bi me-2" width="16" height="16">
+                        <use xlink:href="#speedometer2"></use>
+                    </svg>
+                    Categoria
+                </a>
+            </li>
+            <li>
+                <a href="/clientes" class="nav-link text-white">
+                    <svg class="bi me-2" width="16" height="16">
+                        <use xlink:href="#table"></use>
+                    </svg>
+                    Clientes
+                </a>
+            </li>
+            <li>
+                <a href="/empleados" class="nav-link text-white">
+                    <svg class="bi me-2" width="16" height="16">
+                        <use xlink:href="#grid"></use>
+                    </svg>
+                    Empleados
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="col-9 p-0">
+        <div class="container p-2">
+            <span class="text-success p-2 fs-4">Categorías</span>
+            <!--botones superiores alineados a la derecha-->
+            <div class="container p-2 d-flex justify-content-end mb-5">
+                <form class="d-flex me-2" role="search">
+                    <input class="form-control me-2" type="search" id="buscarCategoria" name="buscarCategoria"
+                        placeholder="Buscar" aria-label="Search" [(ngModel)]="nombreBuscar">
+                    <button class="btn btn-outline-success" type="submit" (click)="buscarCategoria()">Buscar</button>
+                </form>
+                <button class="btn btn-outline-success me-2" type="submit" (click)="obtenerCategorias()">Ver
+                    Todos</button>
+                <button class="btn btn-primary" (click)="abrirModalGuardarCategoria()">+ Nueva Categoría</button>
+            </div>
+
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th scope="col">Id</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Descripción</th>
+                        <th scope="col">Activo</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let categoria of categorias">
+                        <td>{{categoria.categoriaId}}</td>
+                        <td>{{categoria.nombreCategoria}}</td>
+                        <td>{{categoria.descripcion}}</td>
+                        <td><span class="badge" [ngClass]="categoria.activo ? 'bg-success' : 'bg-danger'">{{
+                                categoria.activo ? 'Activo' : 'Inactivo' }}</span></td>
+                        <td>
+                            <button type="button" class="btn btn-sm btn-success me-1"
+                                (click)="prepararEdicion(categoria)">Actualizar</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <!-- FIN MODAL -->
+
+        </div>
+    </div>
+</div>

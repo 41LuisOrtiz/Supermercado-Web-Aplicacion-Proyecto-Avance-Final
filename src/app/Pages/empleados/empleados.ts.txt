@@ -1,0 +1,153 @@
+import { Component, OnInit, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Empleado } from '../../Models/Empleado';
+import { ApiSupermercado } from '../../Services/api-supermercado';
+import Swal from 'sweetalert2';
+
+declare var bootstrap: any;
+
+@Component({
+  selector: 'app-empleados',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './empleados.html',
+  styleUrl: './empleados.css',
+  changeDetection: ChangeDetectionStrategy.OnPush
+})
+export class Empleados implements OnInit {
+  public empleados: Empleado[] = [];
+  public modal: any;
+
+  // Propiedades vinculadas al formulario
+  public empleadoId: number = 0;
+  public nombre: string = '';
+  public apellido: string = '';
+  public cargo: string = '';
+  public fechaContratacion: string = '';
+  public activo: boolean = true;
+
+  public accionModal: string = 'Guardar';
+
+  constructor(private api: ApiSupermercado, private cdr: ChangeDetectorRef) { }
+
+  ngOnInit(): void {
+    this.obtenerEmpleados();
+  }
+
+  ngAfterViewInit(): void {
+    const el = document.getElementById('modalEmpleados');
+    if (el) this.modal = new bootstrap.Modal(el);
+  }
+
+  // --- CRUD ---
+
+  obtenerEmpleados(): void {
+    this.api.getEmpleado().subscribe({
+      next: (data) => {
+        this.empleados = data;
+        this.cdr.markForCheck();
+      },
+      error: (error) => {
+        console.log(error);
+      },
+      complete: () => { },
+    });
+  }
+
+  guardarEmpleado(): void {
+    if (this.accionModal.toUpperCase() === 'GUARDAR') {
+      this.agregarEmpleado();
+    } else {
+      this.actualizarEmpleado();
+    }
+  }
+
+  agregarEmpleado(): void {
+    const empleado = new Empleado(
+      0,
+      this.nombre,
+      this.apellido,
+      this.cargo,
+      this.fechaContratacion,
+      this.activo
+    );
+
+    this.api.addEmpleado(empleado).subscribe({
+      next: () => {
+        this.obtenerEmpleados();
+        this.cerrarModal();
+        Swal.fire({
+          title: 'Empleado agregado exitosamente',
+          icon: 'success',
+        });
+      },
+      error: (error) => {
+        console.log(error);
+      },
+      complete: () => { },
+    });
+  }
+
+  actualizarEmpleado(): void {
+    const empleado = new Empleado(
+      this.empleadoId,
+      this.nombre,
+      this.apellido,
+      this.cargo,
+      this.fechaContratacion,
+      this.activo
+    );
+
+    this.api.updateEmpleado(empleado).subscribe({
+      next: () => {
+        this.obtenerEmpleados();
+        this.cerrarModal();
+        Swal.fire({
+          title: 'Empleado actualizado exitosamente',
+          icon: 'success',
+        });
+      },
+      error: (error) => {
+        console.log(error);
+      },
+      complete: () => { },
+    });
+  }
+
+  // --- Modal ---
+
+  abrirModalGuardarEmpleado(): void {
+    this.accionModal = 'Guardar';
+    this.inicializarControles();
+    this.abrirModal();
+  }
+
+  prepararEdicion(empleado: Empleado): void {
+    this.accionModal = 'Actualizar';
+    this.empleadoId = empleado.empleadoid;
+    this.nombre = empleado.nombreempleado;
+    this.apellido = empleado.apellidoempleado;
+    this.cargo = empleado.cargo;
+    this.fechaContratacion = empleado.fechaContratacion;
+    this.activo = empleado.activo;
+    this.abrirModal();
+  }
+
+  abrirModal(): void {
+    this.modal.show();
+  }
+
+  cerrarModal(): void {
+    this.modal.hide();
+  }
+
+  inicializarControles(): void {
+    this.empleadoId = 0;
+    this.nombre = '';
+    this.apellido = '';
+    this.cargo = '';
+    this.fechaContratacion = '';
+    this.activo = true;
+  }
+}
